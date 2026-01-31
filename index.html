@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ART DASH v4</title>
+<style>
+:root{
+ --neon:#00f6ff;
+ --pink:#ff3cff;
+ --bg:#050812;
+}
+body{
+ margin:0;
+ font-family:Arial, sans-serif;
+ background:radial-gradient(circle at top,#142060,var(--bg));
+ color:white;
+}
+h1{
+ text-align:center;
+ color:var(--neon);
+ text-shadow:0 0 20px var(--neon);
+ animation:pulse 2s infinite;
+}
+@keyframes pulse{
+ 0%{text-shadow:0 0 10px var(--neon)}
+ 50%{text-shadow:0 0 30px var(--neon)}
+ 100%{text-shadow:0 0 10px var(--neon)}
+}
+.menu{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:20px;
+ max-width:900px;
+ margin:30px auto;
+}
+.btn{
+ padding:30px;
+ border:2px solid var(--neon);
+ text-align:center;
+ cursor:pointer;
+ border-radius:14px;
+ background:#0c1430;
+ box-shadow:0 0 20px rgba(0,246,255,.4);
+ transition:.15s;
+}
+.btn:hover{
+ transform:scale(1.05);
+ box-shadow:0 0 35px rgba(0,246,255,.9);
+}
+.section{display:none;padding:20px;max-width:900px;margin:auto}
+.back{cursor:pointer;color:var(--neon);margin-bottom:10px}
+canvas{
+ background:white;
+ border:2px solid var(--neon);
+ display:block;
+ margin:10px auto;
+}
+.gallery{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(120px,1fr));
+ gap:10px;
+}
+.char{
+ background:#0c1430;
+ padding:10px;
+ text-align:center;
+ border:1px solid var(--pink);
+}
+</style>
+</head>
+<body>
+
+<h1>ART DASH</h1>
+
+<div id="menu" class="menu">
+ <div class="btn" onclick="openS('practice')">Practice</div>
+ <div class="btn" onclick="openS('challenges')">Challenges</div>
+ <div class="btn" onclick="openS('create')">Create & Draw</div>
+ <div class="btn" onclick="openS('characters')">Characters</div>
+</div>
+
+<div id="practice" class="section">
+ <div class="back" onclick="home()">← Back</div>
+ <p>Practice basics: heads, eyes, anime hair</p>
+</div>
+
+<div id="challenges" class="section">
+ <div class="back" onclick="home()">← Back</div>
+ <p>• Geometry Dash Rhythm Draw</p>
+ <p>• 5‑Minute Speed Sketch</p>
+ <p>• Random Emotion Challenge 😮😡😎</p>
+</div>
+
+<div id="create" class="section">
+ <div class="back" onclick="home()">← Back</div>
+ <p>Free Draw Canvas</p>
+ <canvas id="draw" width="600" height="400"></canvas>
+</div>
+
+<div id="characters" class="section">
+ <div class="back" onclick="home()">← Back</div>
+ <p>60 Anime Characters</p>
+ <div class="gallery">
+ <div class='char'>Anime 1</div><div class='char'>Anime 2</div><div class='char'>Anime 3</div><div class='char'>Anime 4</div><div class='char'>Anime 5</div><div class='char'>Anime 6</div><div class='char'>Anime 7</div><div class='char'>Anime 8</div><div class='char'>Anime 9</div><div class='char'>Anime 10</div><div class='char'>Anime 11</div><div class='char'>Anime 12</div><div class='char'>Anime 13</div><div class='char'>Anime 14</div><div class='char'>Anime 15</div><div class='char'>Anime 16</div><div class='char'>Anime 17</div><div class='char'>Anime 18</div><div class='char'>Anime 19</div><div class='char'>Anime 20</div><div class='char'>Anime 21</div><div class='char'>Anime 22</div><div class='char'>Anime 23</div><div class='char'>Anime 24</div><div class='char'>Anime 25</div><div class='char'>Anime 26</div><div class='char'>Anime 27</div><div class='char'>Anime 28</div><div class='char'>Anime 29</div><div class='char'>Anime 30</div><div class='char'>Anime 31</div><div class='char'>Anime 32</div><div class='char'>Anime 33</div><div class='char'>Anime 34</div><div class='char'>Anime 35</div><div class='char'>Anime 36</div><div class='char'>Anime 37</div><div class='char'>Anime 38</div><div class='char'>Anime 39</div><div class='char'>Anime 40</div><div class='char'>Anime 41</div><div class='char'>Anime 42</div><div class='char'>Anime 43</div><div class='char'>Anime 44</div><div class='char'>Anime 45</div><div class='char'>Anime 46</div><div class='char'>Anime 47</div><div class='char'>Anime 48</div><div class='char'>Anime 49</div><div class='char'>Anime 50</div><div class='char'>Anime 51</div><div class='char'>Anime 52</div><div class='char'>Anime 53</div><div class='char'>Anime 54</div><div class='char'>Anime 55</div><div class='char'>Anime 56</div><div class='char'>Anime 57</div><div class='char'>Anime 58</div><div class='char'>Anime 59</div><div class='char'>Anime 60</div>
+ </div>
+</div>
+
+<script>
+function openS(id){
+ document.getElementById("menu").style.display="none";
+ document.querySelectorAll(".section").forEach(s=>s.style.display="none");
+ document.getElementById(id).style.display="block";
+}
+function home(){
+ document.getElementById("menu").style.display="grid";
+ document.querySelectorAll(".section").forEach(s=>s.style.display="none");
+}
+
+const canvas=document.getElementById("draw");
+if(canvas){
+ const ctx=canvas.getContext("2d");
+ let drawing=false;
+ canvas.onmousedown=()=>drawing=true;
+ canvas.onmouseup=()=>drawing=false;
+ canvas.onmousemove=e=>{
+  if(!drawing)return;
+  ctx.fillStyle="black";
+  ctx.beginPath();
+  ctx.arc(e.offsetX,e.offsetY,3,0,Math.PI*2);
+  ctx.fill();
+ };
+}
+</script>
+
+</body>
+</html>
